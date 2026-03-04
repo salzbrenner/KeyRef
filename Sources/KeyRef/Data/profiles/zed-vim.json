@@ -2,6 +2,120 @@
   "id": "zed-vim",
   "name": "Zed + Vim",
   "icon": "keyboard",
+  "cheatsheet": [
+    {
+      "id": "vim-motion",
+      "name": "Motion",
+      "icon": "arrow.right",
+      "bindings": [
+        { "keys": ["h","j","k","l"], "description": "Left / Down / Up / Right" },
+        { "keys": ["w"], "description": "Next word start" },
+        { "keys": ["b"], "description": "Previous word start" },
+        { "keys": ["e"], "description": "Next word end" },
+        { "keys": ["W"], "description": "Next WORD start" },
+        { "keys": ["B"], "description": "Previous WORD start" },
+        { "keys": ["E"], "description": "Next WORD end" },
+        { "keys": ["0"], "description": "Start of line" },
+        { "keys": ["$"], "description": "End of line" },
+        { "keys": ["gg"], "description": "First line" },
+        { "keys": ["G"], "description": "Last line" },
+        { "keys": ["Ctrl", "d"], "description": "Half-page down" },
+        { "keys": ["Ctrl", "u"], "description": "Half-page up" },
+        { "keys": ["{"], "description": "Previous paragraph" },
+        { "keys": ["}"], "description": "Next paragraph" },
+        { "keys": ["%"], "description": "Matching bracket" }
+      ]
+    },
+    {
+      "id": "vim-operators",
+      "name": "Editing",
+      "icon": "scissors",
+      "bindings": [
+        { "keys": ["d"], "description": "Delete (+ motion)" },
+        { "keys": ["c"], "description": "Change (+ motion)" },
+        { "keys": ["y"], "description": "Yank (copy)" },
+        { "keys": ["p"], "description": "Paste after" },
+        { "keys": ["dd"], "description": "Delete line" },
+        { "keys": ["yy"], "description": "Yank line" },
+        { "keys": ["u"], "description": "Undo" },
+        { "keys": ["Ctrl", "r"], "description": "Redo" }
+      ]
+    },
+    {
+      "id": "vim-search-replace",
+      "name": "Search",
+      "icon": "magnifyingglass",
+      "bindings": [
+        { "keys": ["/"], "description": "Search forward" },
+        { "keys": ["n"], "description": "Next match" },
+        { "keys": ["N"], "description": "Previous match" },
+        { "keys": ["*"], "description": "Search word under cursor" },
+        { "keys": [":%s/o/n/g"], "description": "Replace all in file" }
+      ]
+    },
+    {
+      "id": "vim-text-objects",
+      "name": "Text Objects",
+      "icon": "textformat",
+      "bindings": [
+        { "keys": ["iw"], "description": "Inner word" },
+        { "keys": ["aw"], "description": "A word (+ space)" },
+        { "keys": ["i\""], "description": "Inner quotes" },
+        { "keys": ["a\""], "description": "A quoted string" },
+        { "keys": ["i("], "description": "Inner parens" },
+        { "keys": ["i{"], "description": "Inner braces" }
+      ]
+    },
+    {
+      "id": "zed-file-navigation",
+      "name": "File Nav",
+      "icon": "doc.text.magnifyingglass",
+      "bindings": [
+        { "keys": ["Cmd", "P"], "description": "Open file finder" },
+        { "keys": ["Cmd", "Shift", "P"], "description": "Command palette" },
+        { "keys": ["Cmd", "G"], "description": "Go to line" },
+        { "keys": ["gd"], "description": "Go to definition" },
+        { "keys": ["gD"], "description": "Go to declaration" },
+        { "keys": ["gr"], "description": "Go to references" }
+      ]
+    },
+    {
+      "id": "zed-panels-sidebar",
+      "name": "Panels",
+      "icon": "sidebar.left",
+      "bindings": [
+        { "keys": ["Cmd", "B"], "description": "Toggle left sidebar" },
+        { "keys": ["Cmd", "J"], "description": "Toggle bottom dock" },
+        { "keys": ["Ctrl", "`"], "description": "Toggle terminal" },
+        { "keys": ["Cmd", "\\"], "description": "Split editor right" },
+        { "keys": ["Cmd", "Shift", "F"], "description": "Project search" }
+      ]
+    },
+    {
+      "id": "vim-multi-cursor",
+      "name": "Multi-Cursor & Visual",
+      "icon": "cursorarrow.and.square.on.square.dashed",
+      "bindings": [
+        { "keys": ["v"], "description": "Visual mode (char)" },
+        { "keys": ["V"], "description": "Visual line mode" },
+        { "keys": ["gl"], "description": "Add next match" },
+        { "keys": ["Cmd", "D"], "description": "Select next occurrence" },
+        { "keys": ["Cmd", "Shift", "L"], "description": "Select all occurrences" }
+      ]
+    },
+    {
+      "id": "vim-surround-comment",
+      "name": "Surround & Comment",
+      "icon": "bubble.left.and.bubble.right",
+      "bindings": [
+        { "keys": ["ys", "{m}", "{c}"], "description": "Add surround" },
+        { "keys": ["cs", "{o}", "{n}"], "description": "Change surround" },
+        { "keys": ["ds", "{c}"], "description": "Delete surround" },
+        { "keys": ["gc", "{motion}"], "description": "Toggle comment" },
+        { "keys": ["gcc"], "description": "Comment line" }
+      ]
+    }
+  ],
   "categories": [
     {
       "id": "vim-motion",

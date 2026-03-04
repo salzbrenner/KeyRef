@@ -1,10 +1,18 @@
 import Foundation
 
+struct CheatsheetGroup: Codable, Identifiable {
+    let id: String
+    let name: String
+    let icon: String
+    let bindings: [Keybinding]
+}
+
 struct Profile: Codable, Identifiable, Hashable {
     let id: String
     let name: String
     let icon: String
     let categories: [KeybindingCategory]
+    let cheatsheet: [CheatsheetGroup]?
 
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
     static func == (lhs: Profile, rhs: Profile) -> Bool { lhs.id == rhs.id }

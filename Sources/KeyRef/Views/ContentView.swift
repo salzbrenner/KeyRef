@@ -22,7 +22,11 @@ struct ContentView: View {
 
                 Divider()
 
-                BindingListView(store: store)
+                if store.selectedCategoryId == nil && store.searchText.isEmpty {
+                    CheatsheetGridView(store: store)
+                } else {
+                    BindingListView(store: store)
+                }
             }
         }
         .background(.ultraThinMaterial)

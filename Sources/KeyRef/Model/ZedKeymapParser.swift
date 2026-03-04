@@ -128,7 +128,8 @@ enum ZedKeymapParser {
             id: "zed-custom",
             name: "Zed Custom",
             icon: "person.fill",
-            categories: [category]
+            categories: [category],
+            cheatsheet: nil
         )
     }
 
