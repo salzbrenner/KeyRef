@@ -1,0 +1,364 @@
+{
+  "id": "zed-vim",
+  "name": "Zed + Vim",
+  "icon": "keyboard",
+  "categories": [
+    {
+      "id": "vim-motion",
+      "name": "Vim: Motion",
+      "icon": "arrow.right",
+      "bindings": [
+        { "keys": ["h"], "description": "Move left", "tags": ["movement", "cursor"] },
+        { "keys": ["j"], "description": "Move down", "tags": ["movement", "cursor"] },
+        { "keys": ["k"], "description": "Move up", "tags": ["movement", "cursor"] },
+        { "keys": ["l"], "description": "Move right", "tags": ["movement", "cursor"] },
+        { "keys": ["w"], "description": "Jump forward to start of word", "tags": ["movement", "word"] },
+        { "keys": ["b"], "description": "Jump backward to start of word", "tags": ["movement", "word"] },
+        { "keys": ["e"], "description": "Jump forward to end of word", "tags": ["movement", "word"] },
+        { "keys": ["W"], "description": "Jump forward to start of WORD", "tags": ["movement", "word"] },
+        { "keys": ["B"], "description": "Jump backward to start of WORD", "tags": ["movement", "word"] },
+        { "keys": ["E"], "description": "Jump forward to end of WORD", "tags": ["movement", "word"] },
+        { "keys": ["0"], "description": "Jump to beginning of line", "tags": ["movement", "line"] },
+        { "keys": ["$"], "description": "Jump to end of line", "tags": ["movement", "line"] },
+        { "keys": ["^"], "description": "Jump to first non-blank character", "tags": ["movement", "line"] },
+        { "keys": ["gg"], "description": "Go to first line of document", "tags": ["movement", "jump"] },
+        { "keys": ["G"], "description": "Go to last line of document", "tags": ["movement", "jump"] },
+        { "keys": ["{"], "description": "Jump to previous paragraph", "tags": ["movement", "paragraph"] },
+        { "keys": ["}"], "description": "Jump to next paragraph", "tags": ["movement", "paragraph"] },
+        { "keys": ["f", "{char}"], "description": "Jump to next occurrence of character", "tags": ["movement", "find"] },
+        { "keys": ["F", "{char}"], "description": "Jump to previous occurrence of character", "tags": ["movement", "find"] },
+        { "keys": ["t", "{char}"], "description": "Jump to before next occurrence of character", "tags": ["movement", "find"] },
+        { "keys": ["T", "{char}"], "description": "Jump to after previous occurrence of character", "tags": ["movement", "find"] },
+        { "keys": [";"], "description": "Repeat last f/t/F/T motion forward", "tags": ["movement", "repeat"] },
+        { "keys": [","], "description": "Repeat last f/t/F/T motion backward", "tags": ["movement", "repeat"] },
+        { "keys": ["%"], "description": "Jump to matching bracket", "tags": ["movement", "bracket"] },
+        { "keys": ["H"], "description": "Move cursor to top of screen", "tags": ["movement", "screen"] },
+        { "keys": ["M"], "description": "Move cursor to middle of screen", "tags": ["movement", "screen"] },
+        { "keys": ["L"], "description": "Move cursor to bottom of screen", "tags": ["movement", "screen"] }
+      ]
+    },
+    {
+      "id": "vim-operators",
+      "name": "Vim: Operators",
+      "icon": "scissors",
+      "bindings": [
+        { "keys": ["d"], "description": "Delete (expects motion or text object)", "tags": ["operator", "delete"] },
+        { "keys": ["c"], "description": "Change (delete and enter insert mode)", "tags": ["operator", "change"] },
+        { "keys": ["y"], "description": "Yank (copy)", "tags": ["operator", "yank", "copy"] },
+        { "keys": ["p"], "description": "Paste after cursor", "tags": ["paste"] },
+        { "keys": ["P"], "description": "Paste before cursor", "tags": ["paste"] },
+        { "keys": [">"], "description": "Indent (expects motion)", "tags": ["operator", "indent"] },
+        { "keys": ["<"], "description": "Outdent (expects motion)", "tags": ["operator", "indent"] },
+        { "keys": ["="], "description": "Auto-indent (expects motion)", "tags": ["operator", "indent", "format"] },
+        { "keys": ["~"], "description": "Toggle case of character under cursor", "tags": ["operator", "case"] },
+        { "keys": ["gU"], "description": "Uppercase (expects motion)", "tags": ["operator", "case"] },
+        { "keys": ["gu"], "description": "Lowercase (expects motion)", "tags": ["operator", "case"] },
+        { "keys": ["J"], "description": "Join current line with next line", "tags": ["join", "line"] }
+      ]
+    },
+    {
+      "id": "vim-text-objects",
+      "name": "Vim: Text Objects",
+      "icon": "textformat",
+      "bindings": [
+        { "keys": ["iw"], "description": "Inner word", "tags": ["text-object", "word"] },
+        { "keys": ["aw"], "description": "A word (includes surrounding space)", "tags": ["text-object", "word"] },
+        { "keys": ["iW"], "description": "Inner WORD", "tags": ["text-object", "word"] },
+        { "keys": ["aW"], "description": "A WORD (includes surrounding space)", "tags": ["text-object", "word"] },
+        { "keys": ["is"], "description": "Inner sentence", "tags": ["text-object", "sentence"] },
+        { "keys": ["as"], "description": "A sentence", "tags": ["text-object", "sentence"] },
+        { "keys": ["ip"], "description": "Inner paragraph", "tags": ["text-object", "paragraph"] },
+        { "keys": ["ap"], "description": "A paragraph", "tags": ["text-object", "paragraph"] },
+        { "keys": ["i\""], "description": "Inner double-quoted string", "tags": ["text-object", "quote"] },
+        { "keys": ["a\""], "description": "A double-quoted string (includes quotes)", "tags": ["text-object", "quote"] },
+        { "keys": ["i'"], "description": "Inner single-quoted string", "tags": ["text-object", "quote"] },
+        { "keys": ["a'"], "description": "A single-quoted string (includes quotes)", "tags": ["text-object", "quote"] },
+        { "keys": ["i("], "description": "Inner parentheses", "tags": ["text-object", "bracket"] },
+        { "keys": ["a("], "description": "A parentheses block (includes parens)", "tags": ["text-object", "bracket"] },
+        { "keys": ["i{"], "description": "Inner curly braces", "tags": ["text-object", "bracket"] },
+        { "keys": ["a{"], "description": "A curly braces block (includes braces)", "tags": ["text-object", "bracket"] },
+        { "keys": ["i["], "description": "Inner square brackets", "tags": ["text-object", "bracket"] },
+        { "keys": ["a["], "description": "A square brackets block (includes brackets)", "tags": ["text-object", "bracket"] },
+        { "keys": ["it"], "description": "Inner HTML/XML tag", "tags": ["text-object", "tag"] },
+        { "keys": ["at"], "description": "A HTML/XML tag (includes tags)", "tags": ["text-object", "tag"] }
+      ]
+    },
+    {
+      "id": "vim-search-replace",
+      "name": "Vim: Search & Replace",
+      "icon": "magnifyingglass",
+      "bindings": [
+        { "keys": ["/"], "description": "Search forward", "tags": ["search"] },
+        { "keys": ["?"], "description": "Search backward", "tags": ["search"] },
+        { "keys": ["n"], "description": "Repeat search in same direction", "tags": ["search", "repeat"] },
+        { "keys": ["N"], "description": "Repeat search in opposite direction", "tags": ["search", "repeat"] },
+        { "keys": ["*"], "description": "Search forward for word under cursor", "tags": ["search", "word"] },
+        { "keys": ["#"], "description": "Search backward for word under cursor", "tags": ["search", "word"] },
+        { "keys": [":%s/old/new/g"], "description": "Replace all occurrences in file", "tags": ["replace", "substitute"] },
+        { "keys": [":%s/old/new/gc"], "description": "Replace all with confirmation", "tags": ["replace", "substitute"] },
+        { "keys": [":s/old/new/g"], "description": "Replace all on current line", "tags": ["replace", "substitute"] },
+        { "keys": [":noh"], "description": "Clear search highlighting", "tags": ["search", "highlight"] }
+      ]
+    },
+    {
+      "id": "vim-visual-mode",
+      "name": "Vim: Visual Mode",
+      "icon": "selection.pin.in.out",
+      "bindings": [
+        { "keys": ["v"], "description": "Enter visual (character) mode", "tags": ["visual", "selection"] },
+        { "keys": ["V"], "description": "Enter visual line mode", "tags": ["visual", "selection", "line"] },
+        { "keys": ["Ctrl", "v"], "description": "Enter visual block mode", "tags": ["visual", "selection", "block"] },
+        { "keys": ["o"], "description": "Move to other end of selection", "tags": ["visual", "cursor"] },
+        { "keys": ["gv"], "description": "Reselect last visual selection", "tags": ["visual", "selection"] },
+        { "keys": [">"], "description": "Indent selection", "tags": ["visual", "indent"] },
+        { "keys": ["<"], "description": "Outdent selection", "tags": ["visual", "indent"] },
+        { "keys": ["y"], "description": "Yank (copy) selection", "tags": ["visual", "yank", "copy"] }
+      ]
+    },
+    {
+      "id": "vim-insert-mode",
+      "name": "Vim: Insert Mode",
+      "icon": "character.cursor.ibeam",
+      "bindings": [
+        { "keys": ["i"], "description": "Insert before cursor", "tags": ["insert"] },
+        { "keys": ["a"], "description": "Insert after cursor", "tags": ["insert"] },
+        { "keys": ["o"], "description": "Open new line below and insert", "tags": ["insert", "line"] },
+        { "keys": ["O"], "description": "Open new line above and insert", "tags": ["insert", "line"] },
+        { "keys": ["I"], "description": "Insert at beginning of line", "tags": ["insert", "line"] },
+        { "keys": ["A"], "description": "Insert at end of line", "tags": ["insert", "line"] },
+        { "keys": ["gi"], "description": "Insert at last insert position", "tags": ["insert", "resume"] },
+        { "keys": ["Ctrl", "o"], "description": "Execute one normal-mode command then return to insert", "tags": ["insert", "normal"] },
+        { "keys": ["Ctrl", "r", "{reg}"], "description": "Insert contents of register", "tags": ["insert", "register"] },
+        { "keys": ["Esc"], "description": "Exit insert mode", "tags": ["insert", "escape"] }
+      ]
+    },
+    {
+      "id": "vim-surround-comment",
+      "name": "Vim: Surround/Comment",
+      "icon": "bubble.left.and.bubble.right",
+      "bindings": [
+        { "keys": ["ys", "{motion}", "{char}"], "description": "Add surround around motion", "tags": ["surround", "add"] },
+        { "keys": ["cs", "{old}", "{new}"], "description": "Change surrounding character", "tags": ["surround", "change"] },
+        { "keys": ["ds", "{char}"], "description": "Delete surrounding character", "tags": ["surround", "delete"] },
+        { "keys": ["S", "{char}"], "description": "Surround selection (visual mode)", "tags": ["surround", "visual"] },
+        { "keys": ["gc", "{motion}"], "description": "Toggle line comment over motion", "tags": ["comment", "toggle"] },
+        { "keys": ["gcc"], "description": "Toggle line comment on current line", "tags": ["comment", "toggle", "line"] },
+        { "keys": ["gbc"], "description": "Toggle block comment on current line", "tags": ["comment", "block"] },
+        { "keys": ["gc"], "description": "Toggle comment on visual selection", "tags": ["comment", "toggle", "visual"] }
+      ]
+    },
+    {
+      "id": "vim-multi-cursor",
+      "name": "Vim: Multi-Cursor",
+      "icon": "cursorarrow.and.square.on.square.dashed",
+      "bindings": [
+        { "keys": ["gl"], "description": "Add selection on next match", "tags": ["multi-cursor", "match"] },
+        { "keys": ["gL"], "description": "Skip current match and add next", "tags": ["multi-cursor", "skip"] },
+        { "keys": ["ga"], "description": "Select all matches of word", "tags": ["multi-cursor", "all"] },
+        { "keys": ["gA"], "description": "Select all matches of selection in file", "tags": ["multi-cursor", "all"] },
+        { "keys": ["gI"], "description": "Insert cursor at start of each selected line", "tags": ["multi-cursor", "line"] },
+        { "keys": ["Ctrl", "n"], "description": "Add cursor on next occurrence", "tags": ["multi-cursor", "add"] }
+      ]
+    },
+    {
+      "id": "vim-code-intelligence",
+      "name": "Vim: Code Intelligence",
+      "icon": "brain",
+      "bindings": [
+        { "keys": ["gd"], "description": "Go to definition", "tags": ["lsp", "definition"] },
+        { "keys": ["gD"], "description": "Go to declaration", "tags": ["lsp", "declaration"] },
+        { "keys": ["gy"], "description": "Go to type definition", "tags": ["lsp", "type"] },
+        { "keys": ["gi"], "description": "Go to implementation", "tags": ["lsp", "implementation"] },
+        { "keys": ["gr"], "description": "Go to references", "tags": ["lsp", "references"] },
+        { "keys": ["cd"], "description": "Rename symbol", "tags": ["lsp", "rename"] },
+        { "keys": ["g."], "description": "Open code actions", "tags": ["lsp", "code-action"] },
+        { "keys": ["K"], "description": "Show hover information", "tags": ["lsp", "hover", "docs"] }
+      ]
+    },
+    {
+      "id": "vim-git-integration",
+      "name": "Vim: Git Integration",
+      "icon": "arrow.triangle.branch",
+      "bindings": [
+        { "keys": ["]c"], "description": "Jump to next git change (hunk)", "tags": ["git", "hunk", "next"] },
+        { "keys": ["[c"], "description": "Jump to previous git change (hunk)", "tags": ["git", "hunk", "previous"] },
+        { "keys": ["]C"], "description": "Jump to last git change in file", "tags": ["git", "hunk", "last"] },
+        { "keys": ["[C"], "description": "Jump to first git change in file", "tags": ["git", "hunk", "first"] },
+        { "keys": ["]d"], "description": "Jump to next diagnostic", "tags": ["diagnostic", "next"] },
+        { "keys": ["[d"], "description": "Jump to previous diagnostic", "tags": ["diagnostic", "previous"] },
+        { "keys": ["]x"], "description": "Jump to next conflict marker", "tags": ["git", "conflict"] },
+        { "keys": ["[x"], "description": "Jump to previous conflict marker", "tags": ["git", "conflict"] }
+      ]
+    },
+    {
+      "id": "vim-treesitter-nav",
+      "name": "Vim: Tree-sitter Nav",
+      "icon": "tree",
+      "bindings": [
+        { "keys": ["]m"], "description": "Jump to next start of method/function", "tags": ["treesitter", "function", "next"] },
+        { "keys": ["[m"], "description": "Jump to previous start of method/function", "tags": ["treesitter", "function", "previous"] },
+        { "keys": ["]M"], "description": "Jump to next end of method/function", "tags": ["treesitter", "function", "end"] },
+        { "keys": ["[M"], "description": "Jump to previous end of method/function", "tags": ["treesitter", "function", "end"] },
+        { "keys": ["]f"], "description": "Jump to next start of class", "tags": ["treesitter", "class", "next"] },
+        { "keys": ["[f"], "description": "Jump to previous start of class", "tags": ["treesitter", "class", "previous"] },
+        { "keys": ["af"], "description": "Select outer function (text object)", "tags": ["treesitter", "function", "select"] },
+        { "keys": ["if"], "description": "Select inner function (text object)", "tags": ["treesitter", "function", "select"] }
+      ]
+    },
+    {
+      "id": "vim-panes-splits",
+      "name": "Vim: Panes & Splits",
+      "icon": "rectangle.split.2x1",
+      "bindings": [
+        { "keys": ["Ctrl-w", "s"], "description": "Split pane horizontally", "tags": ["split", "horizontal"] },
+        { "keys": ["Ctrl-w", "v"], "description": "Split pane vertically", "tags": ["split", "vertical"] },
+        { "keys": ["Ctrl-w", "h"], "description": "Move focus to pane on the left", "tags": ["split", "navigate"] },
+        { "keys": ["Ctrl-w", "j"], "description": "Move focus to pane below", "tags": ["split", "navigate"] },
+        { "keys": ["Ctrl-w", "k"], "description": "Move focus to pane above", "tags": ["split", "navigate"] },
+        { "keys": ["Ctrl-w", "l"], "description": "Move focus to pane on the right", "tags": ["split", "navigate"] },
+        { "keys": ["Ctrl-w", "w"], "description": "Cycle focus to next pane", "tags": ["split", "navigate", "cycle"] },
+        { "keys": ["Ctrl-w", "c"], "description": "Close current pane", "tags": ["split", "close"] },
+        { "keys": ["Ctrl-w", "o"], "description": "Close all panes except current", "tags": ["split", "close"] },
+        { "keys": ["Ctrl-w", "="], "description": "Equalize pane sizes", "tags": ["split", "resize"] }
+      ]
+    },
+    {
+      "id": "vim-ex-commands",
+      "name": "Vim: Ex Commands",
+      "icon": "terminal",
+      "bindings": [
+        { "keys": [":w"], "description": "Save current file", "tags": ["ex", "save", "write"] },
+        { "keys": [":q"], "description": "Quit current pane", "tags": ["ex", "quit"] },
+        { "keys": [":wq"], "description": "Save and quit", "tags": ["ex", "save", "quit"] },
+        { "keys": [":q!"], "description": "Quit without saving", "tags": ["ex", "quit", "force"] },
+        { "keys": [":e", "{file}"], "description": "Open file", "tags": ["ex", "open", "file"] },
+        { "keys": [":E"], "description": "Open file explorer", "tags": ["ex", "explorer"] },
+        { "keys": [":vs"], "description": "Vertical split", "tags": ["ex", "split", "vertical"] },
+        { "keys": [":sp"], "description": "Horizontal split", "tags": ["ex", "split", "horizontal"] },
+        { "keys": [":term"], "description": "Open terminal", "tags": ["ex", "terminal"] },
+        { "keys": [":{n}"], "description": "Go to line number", "tags": ["ex", "line", "jump"] }
+      ]
+    },
+    {
+      "id": "zed-file-navigation",
+      "name": "Zed: File Navigation",
+      "icon": "doc.text.magnifyingglass",
+      "bindings": [
+        { "keys": ["Cmd", "P"], "description": "Open file finder", "tags": ["file", "finder", "quick-open"] },
+        { "keys": ["Cmd", "Shift", "P"], "description": "Open command palette", "tags": ["command", "palette"] },
+        { "keys": ["Cmd", "G"], "description": "Go to line number", "tags": ["line", "jump"] },
+        { "keys": ["Cmd", "Shift", "O"], "description": "Go to symbol in file", "tags": ["symbol", "outline"] },
+        { "keys": ["Cmd", "1"], "description": "Switch to tab 1", "tags": ["tab", "switch"] },
+        { "keys": ["Cmd", "2"], "description": "Switch to tab 2", "tags": ["tab", "switch"] },
+        { "keys": ["Cmd", "3"], "description": "Switch to tab 3", "tags": ["tab", "switch"] },
+        { "keys": ["Ctrl", "Tab"], "description": "Switch to next tab", "tags": ["tab", "cycle", "next"] },
+        { "keys": ["Ctrl", "Shift", "Tab"], "description": "Switch to previous tab", "tags": ["tab", "cycle", "previous"] },
+        { "keys": ["Cmd", "Shift", "T"], "description": "Reopen last closed tab", "tags": ["tab", "reopen"] }
+      ]
+    },
+    {
+      "id": "zed-panels-sidebar",
+      "name": "Zed: Panels & Sidebar",
+      "icon": "sidebar.left",
+      "bindings": [
+        { "keys": ["Cmd", "B"], "description": "Toggle left sidebar", "tags": ["sidebar", "toggle"] },
+        { "keys": ["Cmd", "J"], "description": "Toggle bottom dock (panel)", "tags": ["panel", "dock", "bottom"] },
+        { "keys": ["Cmd", "Shift", "E"], "description": "Toggle project panel (file tree)", "tags": ["panel", "explorer", "files"] },
+        { "keys": ["Cmd", "Shift", "M"], "description": "Toggle problems panel", "tags": ["panel", "diagnostics", "problems"] },
+        { "keys": ["Cmd", "Shift", "X"], "description": "Toggle extensions panel", "tags": ["panel", "extensions"] },
+        { "keys": ["Cmd", "Shift", "F"], "description": "Open project search", "tags": ["panel", "search", "project"] },
+        { "keys": ["Cmd", "R"], "description": "Toggle right sidebar", "tags": ["sidebar", "right", "toggle"] },
+        { "keys": ["Cmd", "Shift", "C"], "description": "Toggle collaboration panel", "tags": ["panel", "collaboration"] },
+        { "keys": ["Cmd", "Shift", "N"], "description": "Toggle notification panel", "tags": ["panel", "notifications"] },
+        { "keys": ["Cmd", "."], "description": "Toggle Zed AI panel", "tags": ["panel", "ai", "assistant"] }
+      ]
+    },
+    {
+      "id": "zed-search",
+      "name": "Zed: Search",
+      "icon": "text.magnifyingglass",
+      "bindings": [
+        { "keys": ["Cmd", "F"], "description": "Find in current file", "tags": ["search", "find", "file"] },
+        { "keys": ["Cmd", "Shift", "F"], "description": "Find in all files (project search)", "tags": ["search", "find", "project"] },
+        { "keys": ["Cmd", "H"], "description": "Find and replace in current file", "tags": ["search", "replace", "file"] },
+        { "keys": ["Cmd", "Shift", "H"], "description": "Find and replace in all files", "tags": ["search", "replace", "project"] },
+        { "keys": ["Cmd", "G"], "description": "Find next match", "tags": ["search", "next"] },
+        { "keys": ["Cmd", "Shift", "G"], "description": "Find previous match", "tags": ["search", "previous"] },
+        { "keys": ["Cmd", "E"], "description": "Use selection for find", "tags": ["search", "selection"] },
+        { "keys": ["Cmd", "Alt", "F"], "description": "Toggle regex in search", "tags": ["search", "regex", "toggle"] }
+      ]
+    },
+    {
+      "id": "zed-editor-actions",
+      "name": "Zed: Editor Actions",
+      "icon": "pencil",
+      "bindings": [
+        { "keys": ["Cmd", "D"], "description": "Select next occurrence of word", "tags": ["selection", "multi-cursor"] },
+        { "keys": ["Cmd", "Shift", "L"], "description": "Select all occurrences of word", "tags": ["selection", "multi-cursor", "all"] },
+        { "keys": ["Cmd", "/"], "description": "Toggle line comment", "tags": ["comment", "toggle"] },
+        { "keys": ["Cmd", "Shift", "K"], "description": "Delete current line", "tags": ["delete", "line"] },
+        { "keys": ["Alt", "Up"], "description": "Move line up", "tags": ["move", "line", "up"] },
+        { "keys": ["Alt", "Down"], "description": "Move line down", "tags": ["move", "line", "down"] },
+        { "keys": ["Alt", "Shift", "Up"], "description": "Copy line up", "tags": ["copy", "line", "duplicate"] },
+        { "keys": ["Alt", "Shift", "Down"], "description": "Copy line down", "tags": ["copy", "line", "duplicate"] },
+        { "keys": ["Cmd", "["], "description": "Outdent line", "tags": ["indent", "outdent"] },
+        { "keys": ["Cmd", "]"], "description": "Indent line", "tags": ["indent"] },
+        { "keys": ["Cmd", "Z"], "description": "Undo", "tags": ["undo"] },
+        { "keys": ["Cmd", "Shift", "Z"], "description": "Redo", "tags": ["redo"] },
+        { "keys": ["Cmd", "X"], "description": "Cut line (no selection) or cut selection", "tags": ["cut", "clipboard"] },
+        { "keys": ["Cmd", "Shift", "V"], "description": "Paste without formatting", "tags": ["paste", "plain"] },
+        { "keys": ["Cmd", "L"], "description": "Select current line", "tags": ["selection", "line"] }
+      ]
+    },
+    {
+      "id": "zed-window-management",
+      "name": "Zed: Window Management",
+      "icon": "macwindow.on.rectangle",
+      "bindings": [
+        { "keys": ["Cmd", "\\"], "description": "Split editor right", "tags": ["split", "right"] },
+        { "keys": ["Cmd", "Shift", "\\"], "description": "Split editor down", "tags": ["split", "down"] },
+        { "keys": ["Cmd", "W"], "description": "Close current tab", "tags": ["close", "tab"] },
+        { "keys": ["Cmd", "Shift", "W"], "description": "Close window", "tags": ["close", "window"] },
+        { "keys": ["Cmd", "K", "Cmd", "Left"], "description": "Move editor to left group", "tags": ["move", "editor", "left"] },
+        { "keys": ["Cmd", "K", "Cmd", "Right"], "description": "Move editor to right group", "tags": ["move", "editor", "right"] }
+      ]
+    },
+    {
+      "id": "zed-terminal",
+      "name": "Zed: Terminal",
+      "icon": "terminal.fill",
+      "bindings": [
+        { "keys": ["Ctrl", "`"], "description": "Toggle terminal panel", "tags": ["terminal", "toggle"] },
+        { "keys": ["Ctrl", "Shift", "`"], "description": "Create new terminal", "tags": ["terminal", "new"] },
+        { "keys": ["Cmd", "J"], "description": "Toggle bottom dock (show terminal)", "tags": ["terminal", "dock"] },
+        { "keys": ["Ctrl", "Shift", "Left"], "description": "Switch to previous terminal tab", "tags": ["terminal", "tab", "previous"] },
+        { "keys": ["Ctrl", "Shift", "Right"], "description": "Switch to next terminal tab", "tags": ["terminal", "tab", "next"] }
+      ]
+    },
+    {
+      "id": "zed-git",
+      "name": "Zed: Git",
+      "icon": "arrow.triangle.branch",
+      "bindings": [
+        { "keys": ["Cmd", "Shift", "G"], "description": "Open source control panel", "tags": ["git", "panel", "source-control"] },
+        { "keys": ["Cmd", "Alt", "G", "B"], "description": "Toggle git blame", "tags": ["git", "blame"] },
+        { "keys": ["Cmd", "Alt", "G", "D"], "description": "Diff with HEAD", "tags": ["git", "diff"] },
+        { "keys": ["Alt", "F5"], "description": "Stage/unstage hunk at cursor", "tags": ["git", "stage", "hunk"] },
+        { "keys": ["Cmd", "Alt", "Z"], "description": "Revert hunk at cursor", "tags": ["git", "revert", "hunk"] },
+        { "keys": ["Cmd", "Alt", "G", "C"], "description": "Copy permalink to line", "tags": ["git", "permalink", "copy"] }
+      ]
+    },
+    {
+      "id": "zed-ai-assistant",
+      "name": "Zed: AI Assistant",
+      "icon": "sparkles",
+      "bindings": [
+        { "keys": ["Cmd", "Enter"], "description": "Send message to AI assistant", "tags": ["ai", "send", "assistant"] },
+        { "keys": ["Ctrl", "Shift", "A"], "description": "Open inline AI assist", "tags": ["ai", "inline", "assist"] },
+        { "keys": ["Cmd", "Shift", "Enter"], "description": "Accept AI suggestion", "tags": ["ai", "accept"] },
+        { "keys": ["Cmd", "."], "description": "Open AI assistant panel", "tags": ["ai", "panel", "toggle"] },
+        { "keys": ["Cmd", "N"], "description": "New AI conversation", "tags": ["ai", "conversation", "new"] }
+      ]
+    }
+  ]
+}
